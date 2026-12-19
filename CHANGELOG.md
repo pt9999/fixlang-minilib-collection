@@ -1,6 +1,7 @@
 ## 0.11.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.7.0. Depends on minilib-common@0.16.0.
+- Added some doctests.
 
 ## 0.10.0
 ### Changed
