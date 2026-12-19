@@ -1,6 +1,6 @@
 # Minilib.Collection.TreapSet
 
-Defined in minilib-collection@0.10.0
+Defined in minilib-collection@0.11.0
 
 `TreapSet` is a set that manages elements in sorted order.
 
@@ -43,7 +43,7 @@ Converts an iterator to a TreapSet with the `KeyLessThan` comparator.
 
 ##### Parameters
 
-##### - `iter`: an iterator
+- `iter`: an iterator
 
 #### from_iter_kc
 
@@ -53,9 +53,8 @@ Converts an iterator to a TreapSet.
 
 ##### Parameters
 
-##### - `kc`: a key comparator
-
-##### - `iter`: an iterator
+- `kc`: a key comparator
+- `iter`: an iterator
 
 #### make
 
@@ -65,7 +64,7 @@ Makes an empty TreapSet.
 
 ##### Parameters
 
-##### - `kc`: a key comparator
+- `kc`: a key comparator
 
 ## Types and aliases
 
@@ -85,10 +84,10 @@ Type: `Minilib.Collection.TreapMap::TreapMap kc k ()`
 
 ## Trait implementations
 
-### impl `[kc : Minilib.Collection.Trait::KeyCompare] Minilib.Collection.TreapSet::TreapSet kc k : Minilib.Collection.Trait::Set`
+### impl `[kc : Minilib.Collection.Trait::KeyCompare, Minilib.Collection.Trait::KeyCompare::Key kc = k] Minilib.Collection.TreapSet::TreapSet kc k : Minilib.Collection.Trait::Set`
 
 Implementation of the `Set` trait.
 
-### impl `[kc : Minilib.Collection.Trait::KeyCompare] Minilib.Collection.TreapSet::TreapSet kc k : Minilib.Collection.Trait::SortedSetIF`
+### impl `[kc : Minilib.Collection.Trait::KeyCompare, Minilib.Collection.Trait::KeyCompare::Key kc = k] Minilib.Collection.TreapSet::TreapSet kc k : Minilib.Collection.Trait::SortedSetIF`
 
 Implementation of the `SortedSetIF` trait.

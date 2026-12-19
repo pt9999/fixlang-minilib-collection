@@ -1,6 +1,6 @@
 # Minilib.Collection.Trait
 
-Defined in minilib-collection@0.10.0
+Defined in minilib-collection@0.11.0
 
 Trait definitions, default implementations of traits, and common type definitions for `Minilib.Collection.*`.
 
@@ -37,6 +37,19 @@ Checks if the key is above the lower bound.
 - `key`: a key.
 - `kc`: a key comparator.
 
+##### Example
+
+```fix
+let kc: KeyLessThan I64 = empty;
+assert_eq(|_|"10 <=  9?", false, kc.above_lower_bound(included(10), 9));;
+assert_eq(|_|"10 <   9?", false, kc.above_lower_bound(excluded(10), 9));;
+assert_eq(|_|"10 <= 10?", true, kc.above_lower_bound(included(10), 10));;
+assert_eq(|_|"10 <  10?", false, kc.above_lower_bound(excluded(10), 10));;
+assert_eq(|_|"10 <= 11?", true, kc.above_lower_bound(included(10), 11));;
+assert_eq(|_|"10 <  11?", true, kc.above_lower_bound(excluded(10), 11));;
+assert_eq(|_|"-infinity <  10?", true, kc.above_lower_bound(unbound(), 10))
+```
+
 #### below_upper_bound
 
 Type: `[kc : Minilib.Collection.Trait::KeyCompare, Minilib.Collection.Trait::KeyCompare::Key kc = k] Minilib.Collection.Trait::Bound k -> k -> kc -> Std::Bool`
@@ -49,6 +62,19 @@ Checks if the key is below the uppwer bound.
 - `key`: a key.
 - `kc`: a key comparator.
 
+##### Example
+
+```fix
+let kc: KeyLessThan I64 = empty;
+assert_eq(|_|"10 >=  9?", true, kc.below_upper_bound(included(10), 9));;
+assert_eq(|_|"10 >   9?", true, kc.below_upper_bound(excluded(10), 9));;
+assert_eq(|_|"10 >= 10?", true, kc.below_upper_bound(included(10), 10));;
+assert_eq(|_|"10 >  10?", false, kc.below_upper_bound(excluded(10), 10));;
+assert_eq(|_|"10 >= 11?", false, kc.below_upper_bound(included(10), 11));;
+assert_eq(|_|"10 >  11?", false, kc.below_upper_bound(excluded(10), 11));;
+assert_eq(|_|"infinity > 10?", true, kc.below_upper_bound(unbound(), 10))
+```
+
 #### compare
 
 Type: `[kc : Minilib.Collection.Trait::KeyCompare] Minilib.Collection.Trait::KeyCompare::Key kc -> Minilib.Collection.Trait::KeyCompare::Key kc -> kc -> Std::Bool`
@@ -57,6 +83,21 @@ Trait member of `Minilib.Collection.Trait::KeyCompare`
 
 Returns false if and only if the first key should appear after the second key.
 
+##### Parameters
+
+- `x`: the first key
+- `y`: the second key
+- `kc`: the key comparator
+
+##### Example
+
+```fix
+let kc: KeyLessThan I64 = empty;
+assert_eq(|_| "10 < 9?", true, kc.compare(9, 10));;
+assert_eq(|_| "10 < 10?", false, kc.compare(10, 10));;
+assert_eq(|_| "10 < 11?", false, kc.compare(11, 10))
+```
+
 #### empty
 
 Type: `[kc : Minilib.Collection.Trait::KeyCompare] kc`
@@ -64,6 +105,13 @@ Type: `[kc : Minilib.Collection.Trait::KeyCompare] kc`
 Trait member of `Minilib.Collection.Trait::KeyCompare`
 
 An empty key comparator.
+
+##### Example
+
+```fix
+let kc: KeyLessThan I64 = empty;
+pure()
+```
 
 ### namespace Minilib.Collection.Trait::KeyCompareWithFunc
 
@@ -91,6 +139,16 @@ Gets the number of entries in a map.
 
 - `map`: a map
 
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+assert_eq(|_|"", 0, map.@size);;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", 2, map.@size)
+```
+
 #### act
 
 Type: `[f : Std::Functor, map : Minilib.Collection.Trait::Map] Minilib.Collection.Trait::Map::MapKey map -> (Std::Option (Minilib.Collection.Trait::Map::MapValue map) -> f (Std::Option (Minilib.Collection.Trait::Map::MapValue map))) -> map -> f map`
@@ -115,6 +173,18 @@ Semantically, `map.act(key, fun)` is equivalent to
 - `action`: The functorial action to be performed on the value for the key `key`.
 - `map`: A map
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+let map: PTreeMap I64 I64 = empty;
+let map = map.insert((10, 33)).insert((22, 55));
+let arr: Array (PTreeMap I64 I64) = map.act(10, |opt_v| Array::from_map(3, |i| opt_v.Functor::map(add(i))));
+assert_eq(|_|"case1", 3, arr.@size);;
+assert_eq(|_|"case2", some(33 + 1), arr.@(1).find(10));;
+assert_eq(|_|"case3", some(33 + 2), arr.@(2).find(10))
+```
+
 #### contains_key
 
 Type: `[map : Minilib.Collection.Trait::Map] Minilib.Collection.Trait::Map::MapKey map -> map -> Std::Bool`
@@ -128,6 +198,16 @@ Checks whether any entry exists whose key is equivalent to the specified key.
 - `key`: a key
 - `map`: a map
 
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", true, map.contains_key("world"));;
+assert_eq(|_|"", false, map.contains_key("foobar"))
+```
+
 #### erase
 
 Type: `[map : Minilib.Collection.Trait::Map] Minilib.Collection.Trait::Map::MapKey map -> map -> map`
@@ -140,6 +220,16 @@ Erases all entries whose key is equivalent to the specified key.
 
 - `key`: a key
 - `map`: a map
+
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+let map = map.erase("world");
+assert_eq(|_|"", [("hello", 42)], map.to_array)
+```
 
 #### find
 
@@ -155,6 +245,16 @@ If no entry is found, returns `none()`.
 
 - `key`: a key
 - `map`: a map
+
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", some(21), map.find("world"));;
+assert_eq(|_|"", none(), map.find("foobar"))
+```
 
 #### get_size
 
@@ -175,6 +275,15 @@ Inserts an entry into a map.
 - `key_value`: a key-value pair
 - `map`: a map
 
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", [("hello", 42), ("world", 21)], map.to_array)
+```
+
 #### is_empty
 
 Type: `[map : Minilib.Collection.Trait::Map] map -> Std::Bool`
@@ -186,6 +295,16 @@ Checks whether a map is empty.
 ##### Parameters
 
 - `map`: a map
+
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+assert_eq(|_|"", true, map.is_empty);;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", false, map.is_empty)
+```
 
 #### select_range
 
@@ -206,13 +325,29 @@ If `map` does not implement `SortedMap`, this method may be undefined.
 - `ascending`: order of entries (true: ascending, false: descending)
 - `map`: a map
 
-Example:
-```
-map.select_range(included(5), excluded(10), true)    // finds all entries where 5 <= key < 10 in ascending order
-map.select_range(excluded(5), included(10), false)   // finds all entries where 5 < key <= 10 in descending order
-map.select_range(unbound(), excluded(10), true)    // finds all entries where key < 10 in ascending order
-map.select_range(included(5), unbound(), true)    // finds all entries where 5 <= key in ascending order
-map.select_range(unbound(), unbound(), true)    // finds all entries in ascending order
+##### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+
+// creates a map `{ (1, "o"), (2, "x"), (3, "o"), (4, "x"), (5, "o") }`.
+let map: PTreeMap I64 String = range(1, 6).fold(empty, |i, map|
+           map.insert((i, if i%2==1 {"o"} else {"x"})));
+// finds all entries where 2 <= key < 5 in ascending order
+let a = map.select_range(included(2), excluded(5), true).to_array;
+assert_eq(|_|"case1", [(2, "x"), (3, "o"), (4, "x")], a);;
+// finds all entries where 2 < key <= 5 in descending order
+let a = map.select_range(excluded(2), included(5), false).to_array;
+assert_eq(|_|"case2", [(5, "o"), (4, "x"), (3, "o")], a);;
+// finds all entries where key < 4 in descending order
+let a = map.select_range(unbound(), excluded(4), false).to_array;
+assert_eq(|_|"case3", [(3, "o"), (2, "x"), (1, "o")], a);;
+// finds all entries where 2 <= key in ascending order
+let a = map.select_range(included(2), unbound(), true).to_array;
+assert_eq(|_|"case4", [(2, "x"), (3, "o"), (4, "x"), (5, "o")], a);;
+// finds all entries in ascending order
+let a = map.select_range(unbound(), unbound(), true).to_array;
+assert_eq(|_|"case5", [(1,"o"), (2,"x"), (3,"o"), (4,"x"), (5,"o")], a)
 ```
 
 #### set
@@ -232,6 +367,17 @@ Semantically, `map.set(key, opt_v)` is equivalent to
 - `opt_value`: If `some(v)`, an element is inserted. if `none()`, any element for `key` is erased.
 - `map`: A map
 
+##### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.set("world", some(21));
+let map = map.set("hello", some(42));
+let map = map.set("world", none());
+assert_eq(|_|"", [("hello", 42)], map.to_array)
+```
+
 #### to_array
 
 Type: `[map : Minilib.Collection.Trait::Map] map -> Std::Array (Minilib.Collection.Trait::Map::MapKey map, Minilib.Collection.Trait::Map::MapValue map)`
@@ -244,6 +390,16 @@ Converts a map into an array of entries.
 
 - `map`: a map
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+let map: PTreeMap I64 I64 = empty;
+let map = map.insert((22, 55)).insert((10, 33));
+let arr = map.to_array;
+assert_eq(|_|"", [(10, 33), (22, 55)], arr)
+```
+
 #### to_iter
 
 Type: `[?i : Std::Iterator, map : Minilib.Collection.Trait::Map, Std::Iterator::Item ?i = (Minilib.Collection.Trait::Map::MapKey map, Minilib.Collection.Trait::Map::MapValue map)] map -> ?i`
@@ -255,6 +411,16 @@ Converts a map into an iterator of entries.
 ##### Parameters
 
 - `map`: a map
+
+##### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+let map: PTreeMap I64 I64 = empty;
+let map = map.insert((22, 55)).insert((10, 33));
+let str = map.to_iter.Iterator::map(to_string).join(" ");
+assert_eq(|_|"", "(10, 33) (22, 55)", str)
+```
 
 ### namespace Minilib.Collection.Trait::Map::Default
 
@@ -284,6 +450,16 @@ Gets the number of elements in a set.
 
 - `set`: a set
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+assert_eq(|_|"", 0, set.@size);;
+let set = set.insert(42);
+assert_eq(|_|"", 1, set.@size)
+```
+
 #### contains
 
 Type: `[set : Minilib.Collection.Trait::Set] Minilib.Collection.Trait::Set::SetElem set -> set -> Std::Bool`
@@ -297,6 +473,15 @@ Checks whether a set contains the specified element.
 - `elem`: a element
 - `set`: a set
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = [1, 2, 3].to_iter.fold(empty, insert);
+assert_eq(|_|"", true, set.contains(2));;
+assert_eq(|_|"", false, set.contains(5))
+```
+
 #### erase
 
 Type: `[set : Minilib.Collection.Trait::Set] Minilib.Collection.Trait::Set::SetElem set -> set -> set`
@@ -309,6 +494,16 @@ Erases all elements which is equivalent to the specified element.
 
 - `elem`: a element
 - `set`: a set
+
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+let set = set.insert(2).insert(3).insert(1);
+let set = set.erase(2);
+assert_eq(|_|"", [1, 3], set.to_array)
+```
 
 #### get_size
 
@@ -329,6 +524,15 @@ Inserts an element into a set.
 - `elem`: a element
 - `set`: a set
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+let set = set.insert(2).insert(3).insert(1);
+assert_eq(|_|"", [1, 2, 3], set.to_array)
+```
+
 #### intersect
 
 Type: `[set : Minilib.Collection.Trait::Set] set -> set -> set`
@@ -342,6 +546,16 @@ Calculates intersection of two sets.
 - `set1`: a set
 - `set2`: another set
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set1: PTreeSet I64 = [1, 2, 3, 4, 5].to_iter.fold(empty, insert);
+let set2: PTreeSet I64 = [3, 4, 5, 6, 7].to_iter.fold(empty, insert);
+let set = set1.intersect(set2);
+assert_eq(|_|"", [3, 4, 5], set.to_array)
+```
+
 #### is_empty
 
 Type: `[set : Minilib.Collection.Trait::Set] set -> Std::Bool`
@@ -353,6 +567,16 @@ Checks whether a set is empty.
 ##### Parameters
 
 - `set`: a set
+
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+assert_eq(|_|"", true, set.is_empty);;
+let set = set.insert(42);
+assert_eq(|_|"", false, set.is_empty)
+```
 
 #### merge
 
@@ -366,6 +590,16 @@ Calculates union of two sets.
 
 - `set1`: a set
 - `set2`: another set
+
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set1: PTreeSet I64 = [1, 2, 3, 4, 5].to_iter.fold(empty, insert);
+let set2: PTreeSet I64 = [3, 4, 5, 6, 7].to_iter.fold(empty, insert);
+let set = set1.merge(set2);
+assert_eq(|_|"", [1, 2, 3, 4, 5, 6, 7], set.to_array)
+```
 
 #### select_range
 
@@ -386,13 +620,28 @@ If `set` does not implement `SortedSet`, this method may be undefined.
 - `ascending`: order of elements (true: ascending, false: descending)
 - `set`: a set
 
-Example:
-```
-set.select_range(included(5), excluded(10), true)    // finds all elements where 5 <= key < 10 in ascending order
-set.select_range(excluded(5), included(10), false)   // finds all elements where 5 < key <= 10 in descending order
-set.select_range(unbound(), excluded(10), true)    // finds all elements where key < 10 in ascending order
-set.select_range(included(5), unbound(), true)    // finds all elements where 5 <= key in ascending order
-set.select_range(unbound(), unbound(), true)    // finds all elements in ascending order
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+
+// creates a set containing 0, 1, 2, ..., 14.
+let set: PTreeSet I64 = range(0, 15).fold(empty, insert);
+// finds all elements where 5 <= key < 10 in ascending order
+let a = set.select_range(included(5), excluded(10), true).to_array;
+assert_eq(|_|"case1", [5, 6, 7, 8, 9], a);;
+// finds all elements where 5 < key <= 10 in descending order
+let a = set.select_range(excluded(5), included(10), false).to_array;
+assert_eq(|_|"case2", [10, 9, 8, 7, 6], a);;
+// finds all elements where key < 10 in ascending order
+let a = set.select_range(unbound(), excluded(10), true).to_array;
+assert_eq(|_|"case3", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], a);;
+// finds all elements where 5 <= key in descending order
+let a = set.select_range(included(5), unbound(), false).to_array;
+assert_eq(|_|"case4", [14, 13, 12, 11, 10, 9, 8, 7, 6, 5], a);;
+// finds all elements in ascending order
+let a = set.select_range(unbound(), unbound(), true).to_array;
+assert_eq(|_|"case5", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], a)
 ```
 
 #### to_array
@@ -407,6 +656,14 @@ Converts a set into an array.
 
 - `set`: a set
 
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = PTreeSet::empty.insert(3).insert(1).insert(2);
+assert_eq(|_|"", [1, 2, 3], set.to_array)
+```
+
 #### to_iter
 
 Type: `[?i : Std::Iterator, set : Minilib.Collection.Trait::Set, Std::Iterator::Item ?i = Minilib.Collection.Trait::Set::SetElem set] set -> ?i`
@@ -418,6 +675,15 @@ Converts a set into an iterator.
 ##### Parameters
 
 - `set`: a set
+
+##### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = PTreeSet::empty.insert(3).insert(1).insert(2);
+let str = set.to_iter.map(to_string).join(" ");
+assert_eq(|_|"", "1 2 3", str)
+```
 
 ### namespace Minilib.Collection.Trait::Set::Default
 
@@ -505,11 +771,33 @@ Type: `kc`
 
 An empty key comparator.
 
+###### Example
+
+```fix
+let kc: KeyLessThan I64 = empty;
+pure()
+```
+
 ##### method `compare`
 
 Type: `Minilib.Collection.Trait::KeyCompare::Key kc -> Minilib.Collection.Trait::KeyCompare::Key kc -> kc -> Std::Bool`
 
 Returns false if and only if the first key should appear after the second key.
+
+###### Parameters
+
+- `x`: the first key
+- `y`: the second key
+- `kc`: the key comparator
+
+###### Example
+
+```fix
+let kc: KeyLessThan I64 = empty;
+assert_eq(|_| "10 < 9?", true, kc.compare(9, 10));;
+assert_eq(|_| "10 < 10?", false, kc.compare(10, 10));;
+assert_eq(|_| "10 < 11?", false, kc.compare(11, 10))
+```
 
 #### trait `map : Map`
 
@@ -537,6 +825,16 @@ Checks whether a map is empty.
 
 - `map`: a map
 
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+assert_eq(|_|"", true, map.is_empty);;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", false, map.is_empty)
+```
+
 ##### method `@size`
 
 Type: `map -> Std::I64`
@@ -546,6 +844,16 @@ Gets the number of entries in a map.
 ###### Parameters
 
 - `map`: a map
+
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+assert_eq(|_|"", 0, map.@size);;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", 2, map.@size)
+```
 
 ##### method `contains_key`
 
@@ -557,6 +865,16 @@ Checks whether any entry exists whose key is equivalent to the specified key.
 
 - `key`: a key
 - `map`: a map
+
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", true, map.contains_key("world"));;
+assert_eq(|_|"", false, map.contains_key("foobar"))
+```
 
 ##### method `find`
 
@@ -571,6 +889,16 @@ If no entry is found, returns `none()`.
 - `key`: a key
 - `map`: a map
 
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", some(21), map.find("world"));;
+assert_eq(|_|"", none(), map.find("foobar"))
+```
+
 ##### method `insert`
 
 Type: `(Minilib.Collection.Trait::Map::MapKey map, Minilib.Collection.Trait::Map::MapValue map) -> map -> map`
@@ -582,6 +910,15 @@ Inserts an entry into a map.
 - `key_value`: a key-value pair
 - `map`: a map
 
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+assert_eq(|_|"", [("hello", 42), ("world", 21)], map.to_array)
+```
+
 ##### method `erase`
 
 Type: `Minilib.Collection.Trait::Map::MapKey map -> map -> map`
@@ -592,6 +929,16 @@ Erases all entries whose key is equivalent to the specified key.
 
 - `key`: a key
 - `map`: a map
+
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.insert(("world", 21)).insert(("hello", 42));
+let map = map.erase("world");
+assert_eq(|_|"", [("hello", 42)], map.to_array)
+```
 
 ##### method `set`
 
@@ -607,6 +954,17 @@ Semantically, `map.set(key, opt_v)` is equivalent to
 - `key`: A key
 - `opt_value`: If `some(v)`, an element is inserted. if `none()`, any element for `key` is erased.
 - `map`: A map
+
+###### Example
+
+```fix
+import Minilib.Collection.TreapMap;
+let map: TreapMap (KeyLessThan String) String I64 = empty;
+let map = map.set("world", some(21));
+let map = map.set("hello", some(42));
+let map = map.set("world", none());
+assert_eq(|_|"", [("hello", 42)], map.to_array)
+```
 
 ##### method `act`
 
@@ -630,15 +988,37 @@ Semantically, `map.act(key, fun)` is equivalent to
 - `action`: The functorial action to be performed on the value for the key `key`.
 - `map`: A map
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+let map: PTreeMap I64 I64 = empty;
+let map = map.insert((10, 33)).insert((22, 55));
+let arr: Array (PTreeMap I64 I64) = map.act(10, |opt_v| Array::from_map(3, |i| opt_v.Functor::map(add(i))));
+assert_eq(|_|"case1", 3, arr.@size);;
+assert_eq(|_|"case2", some(33 + 1), arr.@(1).find(10));;
+assert_eq(|_|"case3", some(33 + 2), arr.@(2).find(10))
+```
+
 ##### method `to_iter`
 
-Type: `[?i : Std::Iterator] map -> ?i`
+Type: `[?i : Std::Iterator, Std::Iterator::Item ?i = (Minilib.Collection.Trait::Map::MapKey map, Minilib.Collection.Trait::Map::MapValue map)] map -> ?i`
 
 Converts a map into an iterator of entries.
 
 ###### Parameters
 
 - `map`: a map
+
+###### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+let map: PTreeMap I64 I64 = empty;
+let map = map.insert((22, 55)).insert((10, 33));
+let str = map.to_iter.Iterator::map(to_string).join(" ");
+assert_eq(|_|"", "(10, 33) (22, 55)", str)
+```
 
 ##### method `to_array`
 
@@ -650,9 +1030,19 @@ Converts a map into an array of entries.
 
 - `map`: a map
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+let map: PTreeMap I64 I64 = empty;
+let map = map.insert((22, 55)).insert((10, 33));
+let arr = map.to_array;
+assert_eq(|_|"", [(10, 33), (22, 55)], arr)
+```
+
 ##### method `select_range`
 
-Type: `[?i : Std::Iterator] Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Map::MapKey map) -> Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Map::MapKey map) -> Std::Bool -> map -> ?i`
+Type: `[?i : Std::Iterator, Std::Iterator::Item ?i = (Minilib.Collection.Trait::Map::MapKey map, Minilib.Collection.Trait::Map::MapValue map)] Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Map::MapKey map) -> Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Map::MapKey map) -> Std::Bool -> map -> ?i`
 
 Finds all entries in the specified range.
 
@@ -667,13 +1057,29 @@ If `map` does not implement `SortedMap`, this method may be undefined.
 - `ascending`: order of entries (true: ascending, false: descending)
 - `map`: a map
 
-Example:
-```
-map.select_range(included(5), excluded(10), true)    // finds all entries where 5 <= key < 10 in ascending order
-map.select_range(excluded(5), included(10), false)   // finds all entries where 5 < key <= 10 in descending order
-map.select_range(unbound(), excluded(10), true)    // finds all entries where key < 10 in ascending order
-map.select_range(included(5), unbound(), true)    // finds all entries where 5 <= key in ascending order
-map.select_range(unbound(), unbound(), true)    // finds all entries in ascending order
+###### Example
+
+```fix
+import Minilib.Collection.PTreeMap;
+
+// creates a map `{ (1, "o"), (2, "x"), (3, "o"), (4, "x"), (5, "o") }`.
+let map: PTreeMap I64 String = range(1, 6).fold(empty, |i, map|
+           map.insert((i, if i%2==1 {"o"} else {"x"})));
+// finds all entries where 2 <= key < 5 in ascending order
+let a = map.select_range(included(2), excluded(5), true).to_array;
+assert_eq(|_|"case1", [(2, "x"), (3, "o"), (4, "x")], a);;
+// finds all entries where 2 < key <= 5 in descending order
+let a = map.select_range(excluded(2), included(5), false).to_array;
+assert_eq(|_|"case2", [(5, "o"), (4, "x"), (3, "o")], a);;
+// finds all entries where key < 4 in descending order
+let a = map.select_range(unbound(), excluded(4), false).to_array;
+assert_eq(|_|"case3", [(3, "o"), (2, "x"), (1, "o")], a);;
+// finds all entries where 2 <= key in ascending order
+let a = map.select_range(included(2), unbound(), true).to_array;
+assert_eq(|_|"case4", [(2, "x"), (3, "o"), (4, "x"), (5, "o")], a);;
+// finds all entries in ascending order
+let a = map.select_range(unbound(), unbound(), true).to_array;
+assert_eq(|_|"case5", [(1,"o"), (2,"x"), (3,"o"), (4,"x"), (5,"o")], a)
 ```
 
 #### trait `set : Set`
@@ -696,6 +1102,16 @@ Checks whether a set is empty.
 
 - `set`: a set
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+assert_eq(|_|"", true, set.is_empty);;
+let set = set.insert(42);
+assert_eq(|_|"", false, set.is_empty)
+```
+
 ##### method `@size`
 
 Type: `set -> Std::I64`
@@ -705,6 +1121,16 @@ Gets the number of elements in a set.
 ###### Parameters
 
 - `set`: a set
+
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+assert_eq(|_|"", 0, set.@size);;
+let set = set.insert(42);
+assert_eq(|_|"", 1, set.@size)
+```
 
 ##### method `contains`
 
@@ -717,6 +1143,15 @@ Checks whether a set contains the specified element.
 - `elem`: a element
 - `set`: a set
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = [1, 2, 3].to_iter.fold(empty, insert);
+assert_eq(|_|"", true, set.contains(2));;
+assert_eq(|_|"", false, set.contains(5))
+```
+
 ##### method `insert`
 
 Type: `Minilib.Collection.Trait::Set::SetElem set -> set -> set`
@@ -727,6 +1162,15 @@ Inserts an element into a set.
 
 - `elem`: a element
 - `set`: a set
+
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+let set = set.insert(2).insert(3).insert(1);
+assert_eq(|_|"", [1, 2, 3], set.to_array)
+```
 
 ##### method `erase`
 
@@ -739,6 +1183,16 @@ Erases all elements which is equivalent to the specified element.
 - `elem`: a element
 - `set`: a set
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = empty;
+let set = set.insert(2).insert(3).insert(1);
+let set = set.erase(2);
+assert_eq(|_|"", [1, 3], set.to_array)
+```
+
 ##### method `intersect`
 
 Type: `set -> set -> set`
@@ -749,6 +1203,16 @@ Calculates intersection of two sets.
 
 - `set1`: a set
 - `set2`: another set
+
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set1: PTreeSet I64 = [1, 2, 3, 4, 5].to_iter.fold(empty, insert);
+let set2: PTreeSet I64 = [3, 4, 5, 6, 7].to_iter.fold(empty, insert);
+let set = set1.intersect(set2);
+assert_eq(|_|"", [3, 4, 5], set.to_array)
+```
 
 ##### method `merge`
 
@@ -761,15 +1225,34 @@ Calculates union of two sets.
 - `set1`: a set
 - `set2`: another set
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set1: PTreeSet I64 = [1, 2, 3, 4, 5].to_iter.fold(empty, insert);
+let set2: PTreeSet I64 = [3, 4, 5, 6, 7].to_iter.fold(empty, insert);
+let set = set1.merge(set2);
+assert_eq(|_|"", [1, 2, 3, 4, 5, 6, 7], set.to_array)
+```
+
 ##### method `to_iter`
 
-Type: `[?i : Std::Iterator] set -> ?i`
+Type: `[?i : Std::Iterator, Std::Iterator::Item ?i = Minilib.Collection.Trait::Set::SetElem set] set -> ?i`
 
 Converts a set into an iterator.
 
 ###### Parameters
 
 - `set`: a set
+
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = PTreeSet::empty.insert(3).insert(1).insert(2);
+let str = set.to_iter.map(to_string).join(" ");
+assert_eq(|_|"", "1 2 3", str)
+```
 
 ##### method `to_array`
 
@@ -781,9 +1264,17 @@ Converts a set into an array.
 
 - `set`: a set
 
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+let set: PTreeSet I64 = PTreeSet::empty.insert(3).insert(1).insert(2);
+assert_eq(|_|"", [1, 2, 3], set.to_array)
+```
+
 ##### method `select_range`
 
-Type: `[?i : Std::Iterator] Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Set::SetElem set) -> Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Set::SetElem set) -> Std::Bool -> set -> ?i`
+Type: `[?i : Std::Iterator, Std::Iterator::Item ?i = Minilib.Collection.Trait::Set::SetElem set] Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Set::SetElem set) -> Minilib.Collection.Trait::Bound (Minilib.Collection.Trait::Set::SetElem set) -> Std::Bool -> set -> ?i`
 
 Finds all elements in the specified range.
 
@@ -798,13 +1289,28 @@ If `set` does not implement `SortedSet`, this method may be undefined.
 - `ascending`: order of elements (true: ascending, false: descending)
 - `set`: a set
 
-Example:
-```
-set.select_range(included(5), excluded(10), true)    // finds all elements where 5 <= key < 10 in ascending order
-set.select_range(excluded(5), included(10), false)   // finds all elements where 5 < key <= 10 in descending order
-set.select_range(unbound(), excluded(10), true)    // finds all elements where key < 10 in ascending order
-set.select_range(included(5), unbound(), true)    // finds all elements where 5 <= key in ascending order
-set.select_range(unbound(), unbound(), true)    // finds all elements in ascending order
+###### Example
+
+```fix
+import Minilib.Collection.PTreeSet;
+
+// creates a set containing 0, 1, 2, ..., 14.
+let set: PTreeSet I64 = range(0, 15).fold(empty, insert);
+// finds all elements where 5 <= key < 10 in ascending order
+let a = set.select_range(included(5), excluded(10), true).to_array;
+assert_eq(|_|"case1", [5, 6, 7, 8, 9], a);;
+// finds all elements where 5 < key <= 10 in descending order
+let a = set.select_range(excluded(5), included(10), false).to_array;
+assert_eq(|_|"case2", [10, 9, 8, 7, 6], a);;
+// finds all elements where key < 10 in ascending order
+let a = set.select_range(unbound(), excluded(10), true).to_array;
+assert_eq(|_|"case3", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], a);;
+// finds all elements where 5 <= key in descending order
+let a = set.select_range(included(5), unbound(), false).to_array;
+assert_eq(|_|"case4", [14, 13, 12, 11, 10, 9, 8, 7, 6, 5], a);;
+// finds all elements in ascending order
+let a = set.select_range(unbound(), unbound(), true).to_array;
+assert_eq(|_|"case5", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], a)
 ```
 
 #### trait `SortedMap = Minilib.Collection.Trait::Map + Minilib.Collection.Trait::SortedMapIF`
@@ -816,6 +1322,7 @@ The trait for sorted maps.
 #### trait `map : SortedMapIF`
 
 The interface for sorted maps.
+This trait is intentionally empty, but `select_range` must be defined.
 
 #### trait `SortedSet = Minilib.Collection.Trait::Set + Minilib.Collection.Trait::SortedSetIF`
 
@@ -826,6 +1333,7 @@ The trait for sorted sets.
 #### trait `set : SortedSetIF`
 
 The interface for sorted sets.
+This trait is intentionally empty, but `select_range` must be defined.
 
 ## Trait implementations
 

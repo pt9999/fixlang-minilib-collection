@@ -1,6 +1,6 @@
 # Minilib.Collection.PTreeSet
 
-Defined in minilib-collection@0.10.0
+Defined in minilib-collection@0.11.0
 
 `PTreeSet` is a set that manages elements in sorted order.
 
