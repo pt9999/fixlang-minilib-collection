@@ -41,7 +41,7 @@ namespace TreapSet {
     // Makes an empty TreapSet.
     //
     // # Parameters
-    // # - `kc`: a key comparator
+    // - `kc`: a key comparator
     make: [kc: KeyCompare, Key kc = k] kc -> TreapSet kc k;
     make = |kc| TreapSet {
         map: TreapMap::make(kc)
@@ -50,7 +50,7 @@ namespace TreapSet {
     // Converts an iterator to a TreapSet with the `KeyLessThan` comparator.
     //
     // # Parameters
-    // # - `iter`: an iterator
+    // - `iter`: an iterator
     from_iter: [k: LessThan, i: Iterator, Item i = k] i -> TreapSet (KeyLessThan k) k;
     from_iter = |iter| (
         iter.from_iter_kc(KeyLessThan{})
@@ -59,8 +59,8 @@ namespace TreapSet {
     // Converts an iterator to a TreapSet.
     //
     // # Parameters
-    // # - `kc`: a key comparator
-    // # - `iter`: an iterator
+    // - `kc`: a key comparator
+    // - `iter`: an iterator
     from_iter_kc: [kc: KeyCompare, Key kc = k, i: Iterator, Item i = k] kc -> i -> TreapSet kc k;
     from_iter_kc = |kc, iter| TreapSet {
         map: iter.map(|k| (k, ())).from_iter_kc(kc)
