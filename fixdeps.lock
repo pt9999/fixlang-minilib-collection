@@ -1,4 +1,4 @@
-proj_file_hash = "29bfa24c6446e66c182b2eee309fccb2"
+proj_file_hash = "41fb0383aaf04e96ae997777dd8b15e8"
 
 [[dependencies]]
 name = "character"
@@ -20,27 +20,27 @@ rev = "089e73272bff2a97131736c54c07511425a69ed6"
 
 [[dependencies]]
 name = "hashmap"
-version = "2.1.0"
-path = ".fixlang/deps/hashmap_2.1.0"
+version = "2.2.0"
+path = ".fixlang/deps/hashmap_2.2.0"
 
 [dependencies.git]
 repo = "https://github.com/tttmmmyyyy/fixlang-hashmap.git"
-rev = "718607174a1cd5afff619558718fc583d29434b8"
+rev = "2eefc6b3bd9cbc99d066c6649db96988b8db494c"
 
 [[dependencies]]
 name = "minilib-common"
-version = "0.15.0"
-path = ".fixlang/deps/minilib-common_0.15.0"
+version = "0.16.0"
+path = ".fixlang/deps/minilib-common_0.16.0"
 
 [dependencies.git]
 repo = "https://github.com/pt9999/fixlang-minilib-common.git"
-rev = "ef55888ea14edddcdeaabb831202f6e98050c65e"
+rev = "32fdac590842eac49a518706cae88c50069c5b8d"
 
 [[dependencies]]
 name = "time"
-version = "2.0.0"
-path = ".fixlang/deps/time_2.0.0"
+version = "2.0.1"
+path = ".fixlang/deps/time_2.0.1"
 
 [dependencies.git]
 repo = "https://github.com/tttmmmyyyy/fixlang-time.git"
-rev = "bcf93dd61eb167e3ffe64ca9ca83ac2aea06587e"
+rev = "4c41b0d9b0913c6434346cadc82c5257b80c726d"
