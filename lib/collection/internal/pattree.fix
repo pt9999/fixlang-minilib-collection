@@ -20,7 +20,7 @@ import Std::{
     Array::{@, @size, fill, get_last, mod, pop_back, push_back, set}, FromBytes::from_bytes, 
     LessThan::max, LoopState::{break, continue}, Option::{as_some, is_none, is_some, none, some}, 
     Result::as_ok, ToString::to_string, 
-    U64::{bit_and, bit_not, bit_or, bit_xor, shift_left, shift_right}
+    U64::{bit_and, bit_not, bit_or, bit_xor, count_leading_zeros, shift_left}
 };
 
 // The key type of Patricia Trees.
@@ -285,32 +285,23 @@ namespace PTree {
         _highb(x - m)
     );
 
-    // Same as `_highb`, but a bit fast.
+    // Same as `_highb`, but fast.
     //
     // # Parameters
     // - `x`: a prefix
     //
     // # Example
     // ```fix
+    // assert_eq(|_|"", _highbs(0xffffffffffffffff_U64), 0x8000000000000000_U64);;
     // assert_eq(|_|"", _highbs(0x7abc_U64), 0x4000_U64);;
+    // assert_eq(|_|"", _highbs(1_U64), 1_U64);;
     // assert_eq(|_|"", _highbs(0_U64), 0_U64)
     // ```
     _highbs: Prefix -> PMask;
     _highbs = |x| (
-        let s = 0_U64;
-        let hi = x.shift_right(32_U64);
-        let (x, s) = if hi != 0_U64 { (hi, s + 32_U64) } else { (x, s) };
-        let hi = x.shift_right(16_U64);
-        let (x, s) = if hi != 0_U64 { (hi, s + 16_U64) } else { (x, s) };
-        let hi = x.shift_right(8_U64);
-        let (x, s) = if hi != 0_U64 { (hi, s + 8_U64) } else { (x, s) };
-        let hi = x.shift_right(4_U64);
-        let (x, s) = if hi != 0_U64 { (hi, s + 4_U64) } else { (x, s) };
-        let hi = x.shift_right(2_U64);
-        let (x, s) = if hi != 0_U64 { (hi, s + 2_U64) } else { (x, s) };
-        let hi = x.shift_right(1_U64);
-        let (x, s) = if hi != 0_U64 { (hi, s + 1_U64) } else { (x, s) };
-        x.shift_left(s)
+        let z = x.count_leading_zeros;
+        if z >= 64_U64 { 0_U64 };
+        1_U64.shift_left(63_U64 - z)
     );
 
     // Returns a number which has only highest bit of `x` is set

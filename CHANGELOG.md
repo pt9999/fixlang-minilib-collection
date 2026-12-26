@@ -4,6 +4,7 @@
 - Incorporated `TEST[...]` syntax for some tests.
 - Added some doctests.
 - Updated benchmark results.
+- Minilib.Collection.Internal.PatTree: Optimized using `count_leading_zeros`.
 
 ## 0.11.0
 ### Changed
