@@ -3,6 +3,7 @@
 - Reorganized imports using `fix edit explicit-import`.
 - Incorporated `TEST[...]` syntax for some tests.
 - Added some doctests.
+- Updated benchmark results.
 
 ## 0.11.0
 ### Changed

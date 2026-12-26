@@ -14,10 +14,10 @@
 // ## Benchmark Result
 // ```
 // test_perf (n=1000000)
-//  insert: 1.365991 seconds
-//  to_iter.to_array: 0.176191 seconds
-//  to_array: 0.216342 seconds
-//  erase: 1.040427 seconds
+//  insert: 1.203194745 seconds
+//  to_iter.to_array: 0.157867036 seconds
+//  to_array: 0.082222731 seconds
+//  erase: 0.951845747 seconds
 // ```
 module Minilib.Collection.TreapSet;
 
