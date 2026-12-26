@@ -22,7 +22,6 @@ import Std::{
     Result::as_ok, ToString::to_string, 
     U64::{bit_and, bit_not, bit_or, bit_xor, shift_left, shift_right}
 };
-//module Minilib.Collection.PatTree3;
 
 // The key type of Patricia Trees.
 type PKey = U64;
