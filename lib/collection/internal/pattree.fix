@@ -167,22 +167,70 @@ namespace PTree {
         }
     );
 
+    // Returns true iff `key.bit_and(mask)` is zero.
+    //
+    // # Parameters
+    // - `mask`: a bitmask
+    // - `key`: a key
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _zero_bit(0x200_U64, 0x73bc_U64), false);;
+    // assert_eq(|_|"", _zero_bit(0x200_U64, 0x71bc_U64), true)
+    // ```
     _zero_bit: PMask -> PKey -> Bool;
     _zero_bit = |mask, key| (
         key.bit_and(mask) == 0_U64
     );
 
+    // Makes a prefix from a key and a bitmask.
+    //
+    // Specifically, when `m = 2^i`, this function masks a key such that
+    // the i-th bit becomes 0 and lower than i-th bit become all 1.
+    //
+    // # Parameters
+    // - `m`: a bitmask. `m` must be power of 2.
+    // - `key`: a key
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _mask(0x200_U64, 0x73bc_U64), 0x71ff_U64);;
+    // assert_eq(|_|"", _mask(0x1000_U64, 0x7654_U64), 0x6fff_U64)
+    // ```
     _mask: PMask -> PKey -> PMask;
     _mask = |m, key| (
         // big-endian mask
         key.bit_or(m - 1_U64).bit_and(bit_not(m))
     );
 
+    // Checks whether a key matches a prefix with a bitmask.
+    //
+    // # Parameters
+    // - `prefix`: a prefix
+    // - `m`: a bitmask. `m` must be power of 2.
+    // - `key`: a key
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _match_prefix(0x71ff_U64, 0x200_U64, 0x73bc_U64), true);;
+    // assert_eq(|_|"", _match_prefix(0x6fff_U64, 0x1000_U64, 0x7654_U64), true);;
+    // assert_eq(|_|"", _match_prefix(0x6fff_U64, 0x1000_U64, 0x5654_U64), false)
+    // ```
     _match_prefix: Prefix -> PMask -> PKey -> Bool;
     _match_prefix = |prefix, m, key| (
         key._mask(m) == prefix
     );
 
+    // Joins two subtrees into one.
+    //
+    // # Parameters
+    // - `p0`: a prefix of first subtree
+    // - `m0`: a bitmask of first subtree, or zero
+    // - `t0`: a nodeindex of first subtree
+    // - `p1`: a prefix of second subtree
+    // - `m1`: a bitmask of second subtree, or zero
+    // - `t1`: a nodeindex of second subtree
+    // - `tree`: a PTree
     _join: Prefix -> PMask -> PNodeIndex -> Prefix -> PMask -> PNodeIndex -> PTree a -> (PTree a, PNodeIndex);
     _join = |p0, m0, t0, p1, m1, t1, tree| (
         let m = _branching_bit(p0, m0, p1, m1);
@@ -193,21 +241,42 @@ namespace PTree {
         }
     );
 
+    // Determines the branching bit of two subtrees.
+    //
+    // # Parameters
+    // - `p0`: a prefix of first subtree
+    // - `m0`: a bitmask of first subtree, or zero
+    // - `p1`: a prefix of second subtree
+    // - `m1`: a bitmask of second subtree, or zero
     _branching_bit: Prefix -> PMask -> Prefix -> PMask -> PMask;
     _branching_bit = |p0, m0, p1, m1| (
         _highest_bit(p0.bit_xor(p1), max(1_U64, 2_U64 * max(m0, m1)))
     );
 
+    // Returns a number which has only lowest bit of `x` is set.
+    // When `x` is zero, this function returns zero.
+    //
+    // # Parameters
+    // - `x`: a prefix
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _lowest_bit(0x7abc_U64), 0x4_U64);;
+    // assert_eq(|_|"", _lowest_bit(0_U64), 0_U64)
+    // ```
     _lowest_bit: Prefix -> PMask;
     _lowest_bit = |x| x.bit_and(x.bit_not + 1_U64);
 
     // Returns a number which has only highest bit of `x` is set.
     // When `x` is zero, this function returns zero.
     //
-    // Example:
-    // ```
-    // _highb(0x7abc_U64) == 0x4000_U64
-    // _highb(0_U64) == 0_U64
+    // # Parameters
+    // - `x`: a prefix
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _highb(0x7abc_U64), 0x4000_U64);;
+    // assert_eq(|_|"", _highb(0_U64), 0_U64)
     // ```
     _highb: Prefix -> PMask;
     _highb = |x| (
@@ -217,6 +286,15 @@ namespace PTree {
     );
 
     // Same as `_highb`, but a bit fast.
+    //
+    // # Parameters
+    // - `x`: a prefix
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _highbs(0x7abc_U64), 0x4000_U64);;
+    // assert_eq(|_|"", _highbs(0_U64), 0_U64)
+    // ```
     _highbs: Prefix -> PMask;
     _highbs = |x| (
         let s = 0_U64;
@@ -235,6 +313,21 @@ namespace PTree {
         x.shift_left(s)
     );
 
+    // Returns a number which has only highest bit of `x` is set
+    // and greater than or equal to `m`.
+    // If no such number exists, this function returns zero.
+    //
+    // # Parameters
+    // - `x`: a prefix
+    // - `m`: a bitmask. `m` must be power of 2.
+    //
+    // # Example
+    // ```fix
+    // assert_eq(|_|"", _highest_bit(0x7abc_U64, 0x1000_U64), 0x4000_U64);;
+    // assert_eq(|_|"", _highest_bit(0x7abc_U64, 0x4000_U64), 0x4000_U64);;
+    // assert_eq(|_|"", _highest_bit(0x7abc_U64, 0x8000_U64), 0_U64);;
+    // assert_eq(|_|"", _highest_bit(0_U64, 1_U64), 0_U64)
+    // ```
     _highest_bit: Prefix -> PMask -> PMask;
     _highest_bit = |x, m| (
         // zero all bits below m
