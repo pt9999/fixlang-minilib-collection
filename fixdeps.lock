@@ -29,12 +29,12 @@ rev = "2eefc6b3bd9cbc99d066c6649db96988b8db494c"
 
 [[dependencies]]
 name = "minilib-common"
-version = "0.16.0"
-path = ".fixlang/deps/minilib-common_0.16.0"
+version = "0.16.2"
+path = ".fixlang/deps/minilib-common_0.16.2"
 
 [dependencies.git]
 repo = "https://github.com/pt9999/fixlang-minilib-common.git"
-rev = "32fdac590842eac49a518706cae88c50069c5b8d"
+rev = "1f4d0b8b1492dd1f961d7679e2d8f535b0d1fdda"
 
 [[dependencies]]
 name = "time"
