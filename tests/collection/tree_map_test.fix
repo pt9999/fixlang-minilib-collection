@@ -4,7 +4,7 @@ import MapTests::map_tests;
 import Minilib.Collection.Trait::{Bound::{excluded, included}, Map::{@size, find, insert, select_range}};
 import Minilib.Collection.TreeMap::TreeMap::{find_raw_range, make, upsert, TreeMap};
 import Minilib.Testing.TestUtilArray::{reorder, Reorder::shuffle};
-import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import SortedMapTests::sorted_map_tests;
 import Std::{
     I64, IO, String, Array::{pop_back, push_back, to_iter}, Iterator::{fold, range, to_array}, 
@@ -60,6 +60,7 @@ test_find_range = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     let empty_map: TreeMap I64 String = TreeMap::make();
@@ -68,7 +69,6 @@ main = (
         SortedMapTests::sorted_map_tests(empty_map),
         test_upsert,
         test_find_range,
-        TestCase::empty
     ]
     .run_test_driver
 );

@@ -24,7 +24,6 @@ files = [
 [build.test]
 opt_level = "basic"
 files = [
-    "tests/test.fix",
     "tests/collection/deque_test.fix",
     "tests/collection/ordered_map_test.fix",
     "tests/collection/ptree_map_test.fix",

@@ -1,12 +1,11 @@
 module OrderedMapTest;
 
 import Minilib.Collection.OrderedMap::{OrderedMap, OrderedMap::{@size, contains_key, empty, erase, find, find_or, insert, to_iter}};
-import Minilib.Testing.UnitTest::{assert_equal, assert_not_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, assert_not_equal, make_test, run_test_driver, TestCase};
 import Std::{
     I64, IO, String, Array::@, Iterator::{count_up, filter, fold, map, take, to_array}, Monad::pure, 
     Option::{none, some}, ToString::to_string
 };
-
 
 test_contains_key: TestCase;
 test_contains_key = (
@@ -116,6 +115,7 @@ test_eq = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -127,9 +127,6 @@ main = (
         test_insert,
         test_to_iter,
         test_eq,
-        TestCase::empty
     ]
     .run_test_driver
 );
-
-

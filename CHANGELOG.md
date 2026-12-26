@@ -1,6 +1,7 @@
 ## 0.11.1
 ### Changed
 - Reorganized imports using `fix edit explicit-import`.
+- Incorporated `TEST[...]` syntax for some tests.
 
 ## 0.11.0
 ### Changed

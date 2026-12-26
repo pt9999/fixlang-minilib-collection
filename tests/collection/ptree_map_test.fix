@@ -35,6 +35,7 @@ test_key_types = (
     ].run_tests
 );
 
+TEST[main];
 main: IO ();
 main = (
     let empty_map: PTreeMap I64 String = PTreeMap::empty;
@@ -45,4 +46,3 @@ main = (
     ]
     .run_test_driver
 );
-

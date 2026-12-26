@@ -5,7 +5,7 @@ import Minilib.Collection.Internal.RBTree::RBNode::{
     level, remove, to_array, to_iter, RBNode, RBNode::empty
 };
 import Minilib.Testing.TestUtilArray::{reorder, Reorder, Reorder::{ascending, descending, shuffle, skip}};
-import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_test, run_test_driver, run_tests, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_test, run_test_driver, run_tests, TestCase};
 import Minilib.Trait.Traversable::foreach_m;
 import Std::{
     I64, IO, Array::{@size, is_empty, to_iter}, Debug::consumed_time_while_io, 
@@ -221,6 +221,7 @@ test_to_iter_to_array_perf = (
 );
 
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -232,9 +233,6 @@ main = (
         test_to_iter,
         test_to_array,
         //test_to_iter_to_array_perf,
-        TestCase::empty
     ]
     .run_test_driver
 );
-
-

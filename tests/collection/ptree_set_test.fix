@@ -34,6 +34,7 @@ test_element_types = (
     ].run_tests
 );
 
+TEST[main];
 main: IO ();
 main = (
     let empty_set: PTreeSet I64 = PTreeSet::empty;
@@ -44,4 +45,3 @@ main = (
     ]
     .run_test_driver
 );
-

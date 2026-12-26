@@ -6,7 +6,7 @@ import Minilib.Collection.Trait::{
 };
 import Minilib.Collection.TreapSet::{TreapSet, TreapSet::{empty, from_iter, from_iter_kc, make}};
 import Minilib.Testing.TestUtilArray::{reorder, Reorder::shuffle};
-import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Minilib.Text.StringEx::to_lower;
 import SetTests::set_tests;
 import SortedSetTests::sorted_set_tests;
@@ -113,6 +113,7 @@ test_perf = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     let empty_set = TreapSet::empty: TreapSet (KeyLessThan I64) I64;
@@ -124,7 +125,6 @@ main = (
         test_from_iter_kc,
         test_kc,
         //test_perf,
-        TestCase::empty
     ]
     .run_test_driver
 );

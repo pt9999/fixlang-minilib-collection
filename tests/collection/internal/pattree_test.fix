@@ -9,7 +9,6 @@ import Std::{
     IO::{println, IOFail::lift}, Iterator::{fold, fold_m, range, to_array}, Monad::pure, 
     Option::{none, some}, ToString::to_string, ToU64::u64
 };
-//module PatTree3Test;
 
 test_simple: TestCase;
 test_simple = (
@@ -98,6 +97,7 @@ test_perf = |n| (
     pure()
 );
 
+TEST[main];
 main: IO () = (
     [
         // here we cannot use `MapTests::map_tests` since `MapKey (PTree a)` is U64

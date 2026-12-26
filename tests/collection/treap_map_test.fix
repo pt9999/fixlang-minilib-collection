@@ -23,6 +23,7 @@ test_from_iter_kc = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     let empty_map: TreapMap (KeyLessThan I64) I64 String = TreapMap::empty;
@@ -34,4 +35,3 @@ main = (
     ]
     .run_test_driver
 );
-
