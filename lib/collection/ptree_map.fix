@@ -18,10 +18,10 @@
 // ## Benchmark Result
 // ```
 // test_perf (n=1000000)
-//  insert: 1.226948813 seconds
-//  to_iter.to_array: 0.256302761 seconds
-//  to_array: 0.174246378 seconds
-//  erase: 1.227553106 seconds
+//  insert: 1.289365153 seconds
+//  to_iter.to_array: 0.251352186 seconds
+//  to_array: 0.18102104 seconds
+//  erase: 1.270347375 seconds
 // ```
 module Minilib.Collection.PTreeMap;
 

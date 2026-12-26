@@ -18,10 +18,10 @@
 // ## Benchmark Result
 // ```
 // test_perf (n=1000000)
-//  insert: 0.986673066 seconds
-//  to_iter.to_array: 0.213688188 seconds
-//  to_array: 0.072475781 seconds
-//  erase: 0.938760365 seconds
+//  insert: 0.952622361 seconds
+//  to_iter.to_array: 0.208893474 seconds
+//  to_array: 0.070239148 seconds
+//  erase: 1.002322338 seconds
 // ```
 module Minilib.Collection.PTreeSet;
 
