@@ -1,6 +1,6 @@
 # Minilib.Collection.PTreeSet
 
-Defined in minilib-collection@0.11.0
+Defined in minilib-collection@0.11.1
 
 `PTreeSet` is a set that manages elements in sorted order.
 
@@ -23,10 +23,10 @@ In particular, I implemented the Patricia Tree with reference to the following p
 
 ```
 test_perf (n=1000000)
- insert: 0.925837 seconds
- to_iter.to_array: 0.206471 seconds
- to_array: 0.101298 seconds
- erase: 0.955463 seconds
+ insert: 0.952622361 seconds
+ to_iter.to_array: 0.208893474 seconds
+ to_array: 0.070239148 seconds
+ erase: 1.002322338 seconds
 ```
 
 ## Values

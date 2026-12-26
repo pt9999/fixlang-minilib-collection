@@ -1,6 +1,6 @@
 # Minilib.Collection.TreapMap
 
-Defined in minilib-collection@0.11.0
+Defined in minilib-collection@0.11.1
 
 `TreapMap` is a map that manages keys in sorted order.
 
@@ -19,10 +19,10 @@ If you modify the `TreapMap`, make sure it is unique, otherwise the entire node 
 
 ```
 test_perf (n=1000000)
- insert: 2.024756 seconds
- to_iter.to_array: 0.224507 seconds
- to_array: 0.259296 seconds
- erase: 1.731516 seconds
+ insert: 1.775641156 seconds
+ to_iter.to_array: 0.240966301 seconds
+ to_array: 0.157333882 seconds
+ erase: 1.402963547 seconds
 ```
 
 ## Values

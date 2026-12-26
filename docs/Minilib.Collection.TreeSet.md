@@ -1,6 +1,6 @@
 # Minilib.Collection.TreeSet
 
-Defined in minilib-collection@0.11.0
+Defined in minilib-collection@0.11.1
 
 TreeSet is a set that manages elements in sorted order.
 
@@ -24,10 +24,10 @@ then `x` and `y` are considered equivalent.
 
 ```
 test_perf (n=1000000)
- insert: 2.683039 seconds
- to_iter.to_array: 0.919490 seconds
- to_array: 0.074071 seconds
- erase: 8.977304 seconds
+ insert: 1.752259112 seconds
+ to_iter.to_array: 1.153305871 seconds
+ to_array: 0.060823409 seconds
+ erase: 3.872819084 seconds
 ```
 
 ## Values

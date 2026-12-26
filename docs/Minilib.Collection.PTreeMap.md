@@ -1,6 +1,6 @@
 # Minilib.Collection.PTreeMap
 
-Defined in minilib-collection@0.11.0
+Defined in minilib-collection@0.11.1
 
 `PTreeMap` is a map that manages keys in sorted order.
 
@@ -23,10 +23,10 @@ In particular, I implemented the Patricia Tree with reference to the following p
 
 ```
 test_perf (n=1000000)
- insert: 1.553386 seconds
- to_iter.to_array: 0.245620 seconds
- to_array: 0.128088 seconds
- erase: 1.188062 seconds
+ insert: 1.289365153 seconds
+ to_iter.to_array: 0.251352186 seconds
+ to_array: 0.18102104 seconds
+ erase: 1.270347375 seconds
 ```
 
 ## Values

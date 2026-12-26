@@ -1,6 +1,6 @@
 # Minilib.Collection.TreeMap
 
-Defined in minilib-collection@0.11.0
+Defined in minilib-collection@0.11.1
 
 TreeMap is a map that manages keys in sorted order.
 
@@ -24,10 +24,10 @@ then `x` and `y` are considered equivalent.
 
 ```
 test_perf (n=1000000)
- insert: 3.974124 seconds
- to_iter.to_array: 1.078280 seconds
- to_array: 0.099072 seconds
- erase: 9.535200 seconds
+ insert: 2.568131189 seconds
+ to_iter.to_array: 1.23079091 seconds
+ to_array: 0.097070929 seconds
+ erase: 4.741763538 seconds
 ```
 
 ## Values

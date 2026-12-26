@@ -1,6 +1,6 @@
 # Minilib.Collection.TreapSet
 
-Defined in minilib-collection@0.11.0
+Defined in minilib-collection@0.11.1
 
 `TreapSet` is a set that manages elements in sorted order.
 
@@ -19,10 +19,10 @@ If you modify the `TreapSet`, make sure it is unique, otherwise the entire node 
 
 ```
 test_perf (n=1000000)
- insert: 1.365991 seconds
- to_iter.to_array: 0.176191 seconds
- to_array: 0.216342 seconds
- erase: 1.040427 seconds
+ insert: 1.203194745 seconds
+ to_iter.to_array: 0.157867036 seconds
+ to_array: 0.082222731 seconds
+ erase: 0.951845747 seconds
 ```
 
 ## Values
