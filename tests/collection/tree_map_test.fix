@@ -1,15 +1,15 @@
 module TreeMapTest;
 
-import Random;
-import Minilib.Collection.TreeMap;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
-import Minilib.Testing.TestUtilArray;
-import Minilib.Trait.Traversable;
-
-import MapTests;
-import SortedMapTests;
+import MapTests::map_tests;
+import Minilib.Collection.Trait::{Bound::{excluded, included}, Map::{@size, find, insert, select_range}};
+import Minilib.Collection.TreeMap::TreeMap::{find_raw_range, make, upsert, TreeMap};
+import Minilib.Testing.TestUtilArray::{reorder, Reorder::shuffle};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import SortedMapTests::sorted_map_tests;
+import Std::{
+    I64, IO, String, Array::{pop_back, push_back, to_iter}, Iterator::{fold, range, to_array}, 
+    Monad::pure, Option::{none, some}, ToString::to_string
+};
 
 test_upsert: TestCase;
 test_upsert = (

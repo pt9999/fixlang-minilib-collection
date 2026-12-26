@@ -2,10 +2,13 @@
 // This is similar to HashMap except it preserves the order of entries.
 module Minilib.Collection.OrderedMap;
 
-import Hash;
-import HashMap;
-
-import Minilib.Text.StringEx;
+import Hash::HashKey;
+import HashMap::{@size, contains_key, empty, erase, find, get_capacity, insert, reserve, to_iter, HashMap};
+import Std::{
+    Bool, Eq, I64, Iterator, Option, ToString, Array::{sort_by, to_iter}, Functor::map, 
+    Iterator::{loop_iter, map, to_array, Item}, LoopState::{break, continue}, Option::{as_some_or, some}, 
+    String::join, ToString::to_string
+};
 
 // Similar to HashMap, but `to_iter()` returns entries in the same order as they were inserted.
 type OrderedMap k v = unbox struct {

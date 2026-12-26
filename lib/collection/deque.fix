@@ -4,6 +4,12 @@
 // `pop_front()` are `O(1)`.
 module Minilib.Collection.Deque;
 
+import Std::{
+    loop, Array, Bool, I64, Iterator, Option, 
+    Array::{@, @size, empty, pop_back, push_back, set, to_iter, truncate}, 
+    Iterator::{append, reverse, Item}, LoopState::{break, continue}, Option::{none, some}
+};
+
 //import Minilib.Text.StringEx;
 
 // A type that represents a double-ended queue.

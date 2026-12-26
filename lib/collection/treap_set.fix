@@ -21,10 +21,13 @@
 // ```
 module Minilib.Collection.TreapSet;
 
-import Minilib.Common.Common;
-import Minilib.Collection.TreapMap;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
+import Minilib.Collection.Trait::{
+    KeyCompare, KeyLessThan, Set, SortedSetIF, KeyCompare::{empty, Key}, 
+    Map::{@size, contains_key, erase, insert, is_empty, select_range, to_array, to_iter}, 
+    Set::Default::{default_intersect, default_merge}
+};
+import Minilib.Collection.TreapMap::{TreapMap, TreapMap::{from_iter_kc, make}};
+import Std::{Iterator, LessThan, Functor::map, Iterator::{map, Item}};
 
 // The type of TreapSet.
 type TreapSet kc k = box struct {

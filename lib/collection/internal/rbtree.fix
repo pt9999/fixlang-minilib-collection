@@ -17,6 +17,15 @@
 //
 module Minilib.Collection.Internal.RBTree;
 
+import Minilib.Common.Assert::assert_lazy;
+import Std::{
+    loop, undefined, Array, Bool, I64, Iterator, Lazy, LessThan, Option, String, ToString, 
+    Array::push_back, Debug::debug_eprintln, 
+    Iterator::{advance, fold, get_first, push_front, to_dyn, DynIterator, Item, DynIterator::empty}, 
+    LessThan::max, LoopState::{break, continue}, Option::{as_some, is_none, is_some, none, some}, 
+    ToString::to_string, Tuple3::{@0, @2}
+};
+
 // 上記の和訳:
 //
 // 下記の日本語版の書籍の「3.3 赤黒木」のサンプルコードを移植した。
@@ -34,8 +43,6 @@ module Minilib.Collection.Internal.RBTree;
 // - 非対称性: 任意の `x, y` について、 もし `less_than(x,y)` が true であるなら、`less_than(y,x)` は false でなければならない。
 // - 推移性:   任意の `x, y, z` について、もし `less_than(x,y)` が true かつ `less_than(y,z)` が true であるなら、
 //             `less_than(x,z)` は true でなければならない。
-
-import Minilib.Common.Assert;
 
 namespace RBNode {
     // A trait of the element. Currently `ToString` is required.

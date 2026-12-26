@@ -1,11 +1,11 @@
 module PTreeMapTest;
 
-import Minilib.Collection.PTreeMap;
-import Minilib.Collection.Trait;
-import Minilib.Testing.UnitTest;
-
-import MapTests;
-import SortedMapTests;
+import MapTests::map_tests;
+import Minilib.Collection.PTreeMap::{empty, PTreeMap, PTreeMapKey, PTreeMapKey::_from_pattree_key};
+import Minilib.Collection.Trait::Map::{@size, contains_key, erase, find, insert};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, run_tests, TestCase};
+import SortedMapTests::sorted_map_tests;
+import Std::{I16, I32, I64, I8, IO, String, U16, U32, U64, U8, Monad::pure, Option::some};
 
 test_key_type: [k: PTreeMapKey] PTreeMap k String -> String -> TestCase;
 test_key_type = |empty_map, name| (

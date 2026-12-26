@@ -1,15 +1,15 @@
 module TreeSetTest;
 
-import Random;
-import Minilib.Collection.TreeSet;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
-import Minilib.Testing.TestUtilArray;
-import Minilib.Trait.Traversable;
-
-import SetTests;
-import SortedSetTests;
+import Minilib.Collection.Trait::{Bound::{excluded, included}, Set::{insert, select_range, to_iter}};
+import Minilib.Collection.TreeSet::TreeSet::{find_raw_range, find_raw_range_descending, from_iter_lt, make, make_lt, TreeSet};
+import Minilib.Testing.TestUtilArray::{reorder, Reorder::shuffle};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import SetTests::set_tests;
+import SortedSetTests::sorted_set_tests;
+import Std::{
+    I64, IO, Array::to_iter, Iterator::{fold, map, range, to_array, to_dyn}, Monad::pure, 
+    ToString::to_string
+};
 
 test_find_range: TestCase;
 test_find_range = (

@@ -1,11 +1,15 @@
 module PatTreeTest;
-//module PatTree3Test;
 
-import Minilib.Collection.Internal.PatTree;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
-import Minilib.Testing.TestUtilArray;
+import Minilib.Collection.Internal.PatTree::{PTree, Combine::append, PNodeIndex::empty, PTree::{@_root, empty, set__combine}};
+import Minilib.Collection.Trait::Map::{@size, erase, find, insert, to_array, to_iter};
+import Minilib.Testing.TestUtilArray::{reorder, Reorder::shuffle};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
+import Std::{
+    I64, IO, String, Array::{@, to_iter}, Debug::consumed_time_while_io, Functor::map, 
+    IO::{println, IOFail::lift}, Iterator::{fold, fold_m, range, to_array}, Monad::pure, 
+    Option::{none, some}, ToString::to_string, ToU64::u64
+};
+//module PatTree3Test;
 
 test_simple: TestCase;
 test_simple = (

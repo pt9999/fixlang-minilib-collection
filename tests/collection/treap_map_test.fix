@@ -1,11 +1,11 @@
 module TreapMapTest;
 
-import Minilib.Collection.TreapMap;
-import Minilib.Collection.Trait;
-import Minilib.Testing.UnitTest;
-
-import MapTests;
-import SortedMapTests;
+import MapTests::map_tests;
+import Minilib.Collection.Trait::{KeyGreaterThan, KeyLessThan, Map::to_array};
+import Minilib.Collection.TreapMap::{TreapMap, TreapMap::{empty, from_iter, from_iter_kc}};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
+import SortedMapTests::sorted_map_tests;
+import Std::{I64, IO, String, Iterator::{map, range}, Monad::pure, ToString::to_string};
 
 test_from_iter: TestCase;
 test_from_iter = (

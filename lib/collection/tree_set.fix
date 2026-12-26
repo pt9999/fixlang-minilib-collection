@@ -26,8 +26,18 @@
 // ```
 module Minilib.Collection.TreeSet;
 
-import Minilib.Collection.Internal.RBTree;
-import Minilib.Collection.Trait;
+import Minilib.Collection.Internal.RBTree::RBNode::{
+    @size, _less_than, find, find_range, find_range_descending, from_iter_lt, insert_lt, remove_lt, 
+    to_array, to_iter, RBNode, RBNode::{empty, is_empty}
+};
+import Minilib.Collection.Trait::{
+    Bound, KeyCompareWithFunc, Set, SortedSetIF, KeyCompare::{above_lower_bound, below_upper_bound}, 
+    KeyCompareWithFunc::make, Set::{contains, erase, insert, to_iter}
+};
+import Std::{
+    Array, Bool, I64, Iterator, LessThan, ToString, Add::add, Iterator::{fold, map, DynIterator, Item}, 
+    Option::is_some, String::join, ToString::to_string
+};
 
 namespace TreeSet {
     // A trait of the element. Currently `ToString` is required.

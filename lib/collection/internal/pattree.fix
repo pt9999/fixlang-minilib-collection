@@ -9,9 +9,20 @@
 //
 // [Chris Okasaki and Andy Gill, "Fast Mergeable Integer Maps", Workshop on ML, September 1998, pages 77-86](https://web.archive.org/web/20150417234429/https://ittc.ku.edu/~andygill/papers/IntMap98.pdf)
 module Minilib.Collection.Internal.PatTree;
-//module Minilib.Collection.PatTree3;
 
-import Minilib.Collection.Trait;
+import Minilib.Collection.Trait::{
+    Bound, KeyLessThan, Map, SortedMapIF, Bound::unbound, 
+    KeyCompare::{above_lower_bound, below_upper_bound, empty}, 
+    Map::{to_array, Default::{default_act, default_set}}
+};
+import Std::{
+    loop, undefined, Add, Array, Bool, I64, Iterator, Option, String, ToString, U64, Add::add, 
+    Array::{@, @size, fill, get_last, mod, pop_back, push_back, set}, FromBytes::from_bytes, 
+    LessThan::max, LoopState::{break, continue}, Option::{as_some, is_none, is_some, none, some}, 
+    Result::as_ok, ToString::to_string, 
+    U64::{bit_and, bit_not, bit_or, bit_xor, shift_left, shift_right}
+};
+//module Minilib.Collection.PatTree3;
 
 // The key type of Patricia Trees.
 type PKey = U64;

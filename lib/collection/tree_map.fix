@@ -26,9 +26,19 @@
 // ```
 module Minilib.Collection.TreeMap;
 
-import Minilib.Collection.Internal.RBTree;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
+import Minilib.Collection.Internal.RBTree::RBNode::{
+    @size, _less_than, find_range, find_range_descending, from_iter_lt, insert_lt, remove_range, 
+    to_array, to_iter, upsert_lt, RBNode, RBNode::{empty, is_empty}
+};
+import Minilib.Collection.Trait::{
+    Bound, KeyCompareWithFunc, Map, SortedMapIF, KeyCompare::{above_lower_bound, below_upper_bound}, 
+    KeyCompareWithFunc::make, Map::{erase, find, insert, set, to_iter}
+};
+import Std::{
+    Array, Bool, I64, Iterator, LessThan, Option, ToString, Add::add, Functor::map, 
+    Iterator::{get_first, map, to_dyn, DynIterator, Item}, Option::is_some, String::join, 
+    ToString::to_string, Tuple2::{@0, @1}
+};
 
 namespace TreeMap {
     // A trait of the key. Currently `ToString` is required.

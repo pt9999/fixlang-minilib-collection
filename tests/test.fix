@@ -1,18 +1,17 @@
 module Test;
 
-import Minilib.Testing.UnitTest;
-
-import RbtreeTest;
-import PatTreeTest;
-
-import DequeTest;
-import OrderedMapTest;
-import PTreeMapTest;
-import PTreeSetTest;
-import TreapMapTest;
-import TreapSetTest;
-import TreeMapTest;
-import TreeSetTest;
+import DequeTest::main;
+import Minilib.Testing.UnitTest::{TestSuite, TestSuite::run};
+import OrderedMapTest::main;
+import PTreeMapTest::main;
+import PTreeSetTest::main;
+import PatTreeTest::main;
+import RbtreeTest::main;
+import Std::IO;
+import TreapMapTest::main;
+import TreapSetTest::main;
+import TreeMapTest::main;
+import TreeSetTest::main;
 
 testsuite: TestSuite;
 testsuite = [

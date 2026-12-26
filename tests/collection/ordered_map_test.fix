@@ -1,9 +1,12 @@
 module OrderedMapTest;
 
+import Minilib.Collection.OrderedMap::{OrderedMap, OrderedMap::{@size, contains_key, empty, erase, find, find_or, insert, to_iter}};
+import Minilib.Testing.UnitTest::{assert_equal, assert_not_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Std::{
+    I64, IO, String, Array::@, Iterator::{count_up, filter, fold, map, take, to_array}, Monad::pure, 
+    Option::{none, some}, ToString::to_string
+};
 
-import Minilib.Collection.OrderedMap;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
 
 test_contains_key: TestCase;
 test_contains_key = (

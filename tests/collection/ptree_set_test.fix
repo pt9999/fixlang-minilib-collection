@@ -1,11 +1,11 @@
 module PTreeSetTest;
 
-import Minilib.Collection.PTreeSet;
-import Minilib.Collection.Trait;
-import Minilib.Testing.UnitTest;
-
-import SetTests;
-import SortedSetTests;
+import Minilib.Collection.PTreeSet::{empty, PTreeSet, PTreeSetElem, PTreeSetElem::_from_pattree_key};
+import Minilib.Collection.Trait::Set::{@size, contains, erase, insert};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, run_tests, TestCase};
+import SetTests::set_tests;
+import SortedSetTests::sorted_set_tests;
+import Std::{I16, I32, I64, I8, IO, String, U16, U32, U64, U8, Monad::pure};
 
 test_element_type: [e: PTreeSetElem] PTreeSet e -> String -> TestCase;
 test_element_type = |empty_set, name| (

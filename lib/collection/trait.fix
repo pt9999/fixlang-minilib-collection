@@ -19,6 +19,11 @@
 //
 module Minilib.Collection.Trait;
 
+import Std::{
+    Array, Bool, Functor, I64, Iterator, LessThan, Option, ToString, Functor::map, 
+    Iterator::{fold, Item}, ToString::to_string
+};
+
 //---------------------------------------------------------------------------
 //  Set
 //---------------------------------------------------------------------------

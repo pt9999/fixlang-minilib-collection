@@ -1,9 +1,15 @@
 module DequeTest;
 
+import Minilib.Collection.Deque::{
+    Deque, 
+    Deque::{
+        @back, @front, @size, _reverse_array, get_back, get_front, pop_back, pop_front, push_back, 
+        push_front
+    }
+};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, run_tests, TestCase, TestCase::empty};
+import Std::{Array, I64, IO, Option, Monad::pure, Option::{none, some}, ToString::to_string};
 
-import Minilib.Collection.Deque;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
 
 test_get_size_ok: (Array I64, Array I64, I64) -> TestCase;
 test_get_size_ok = |(front, back, expected)| (

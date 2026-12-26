@@ -1,10 +1,14 @@
 // Tests for Minilib.Collection.Trait::SortedSet
 module SortedSetTests;
 
-import Random;
-import Minilib.Collection.Trait;
-import Minilib.Testing.TestUtilArray;
-import Minilib.Testing.UnitTest;
+import Minilib.Collection.Trait::{SortedSet, Bound::{excluded, included, unbound}, Set::{insert, select_range, SetElem}};
+import Minilib.Testing.TestUtilArray::{generate_array, reorder, Reorder::shuffle};
+import Minilib.Testing.UnitTest::{assert_equal, make_table_test, run_tests, TestCase};
+import Random::{generate_U64, init_by_seed};
+import Std::{
+    Array, I64, Array::{dedup, reverse, sort, to_iter}, Functor::{forget, map}, 
+    Iterator::{filter, fold, fold_m, range, to_array}, Monad::pure, ToI64::i64, ToU64::u64
+};
 
 test_select_range:
     [set: SortedSet, SetElem set = I64]

@@ -1,14 +1,20 @@
 module TreapSetTest;
 
-import Minilib.Collection.TreapSet;
-import Minilib.Collection.TreapMap;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
-import Minilib.Testing.TestUtilArray;
-
-import SetTests;
-import SortedSetTests;
+import Minilib.Collection.Trait::{
+    KeyCompare, KeyCompareWithFunc, KeyGreaterThan, KeyLessThan, KeyCompareWithFunc::make, 
+    Set::{@size, erase, insert, to_array}
+};
+import Minilib.Collection.TreapSet::{TreapSet, TreapSet::{empty, from_iter, from_iter_kc, make}};
+import Minilib.Testing.TestUtilArray::{reorder, Reorder::shuffle};
+import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase, TestCase::empty};
+import Minilib.Text.StringEx::to_lower;
+import SetTests::set_tests;
+import SortedSetTests::sorted_set_tests;
+import Std::{
+    I64, IO, String, Array::{from_map, sort, to_iter}, Debug::consumed_time_while_io, 
+    IO::{println, IOFail::lift}, Iterator::{fold, range, to_array}, LessThan::less_than, Monad::pure, 
+    ToString::to_string
+};
 
 test_simple: TestCase;
 test_simple = (

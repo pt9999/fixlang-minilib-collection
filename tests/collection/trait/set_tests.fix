@@ -2,12 +2,17 @@
 // Tests for Minilib.Collection.Trait::Set
 module SetTests;
 
-import Random;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
-import Minilib.Testing.UnitTest;
-import Minilib.Testing.TestUtilArray;
-import Minilib.Trait.Traversable;
+import Minilib.Collection.Trait::{Set, Set::{@size, contains, erase, insert, intersect, is_empty, merge, to_array, to_iter, SetElem}};
+import Minilib.Testing.TestUtilArray::{generate_array, reorder, Reorder, Reorder::{ascending, descending, shuffle, skip}};
+import Minilib.Testing.UnitTest::{assert_equal, assert_false, assert_true, make_table_test, make_test, run_tests, TestCase};
+import Minilib.Trait.Traversable::foreach_m;
+import Random::{generate_I64_nonneg, generate_U64, init_by_seed};
+import Std::{
+    loop_m, I64, Array::{@, @size, dedup, fill, find_by, set, sort, to_iter}, 
+    Debug::{consumed_time_while_io, debug_eprintln}, Eq::eq, Functor::map, IO::{println, IOFail::lift}, 
+    Iterator::{filter, fold, range, to_array}, LoopState::{break_m, continue_m}, Monad::pure, 
+    Option::is_some, ToI64::i64, ToString::to_string, ToU64::u64
+};
 
 test_is_empty:
     [set: Set, SetElem set = I64]

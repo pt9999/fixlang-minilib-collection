@@ -1,11 +1,15 @@
 // Tests for Minilib.Collection.Trait::SortedMap
 module SortedMapTests;
 
-import Random;
-import Minilib.Collection.Trait;
-import Minilib.Testing.UnitTest;
-import Minilib.Testing.TestUtilArray;
-import Minilib.Trait.Traversable;
+import Minilib.Collection.Trait::{SortedMap, Bound::{excluded, included, unbound}, Map::{insert, select_range, MapKey, MapValue}};
+import Minilib.Testing.TestUtilArray::{generate_array, reorder, Reorder::shuffle};
+import Minilib.Testing.UnitTest::{assert_equal, make_table_test, run_tests, TestCase};
+import Random::{generate_U64, init_by_seed};
+import Std::{
+    Array, Bool, I64, String, Array::{dedup, reverse, sort, to_iter}, Functor::{forget, map}, 
+    Iterator::{filter, fold, fold_m, range, to_array}, Monad::pure, ToI64::i64, ToString::to_string, 
+    ToU64::u64
+};
 
 test_select_range:
     [map: SortedMap, MapKey map = I64, MapValue map = String]

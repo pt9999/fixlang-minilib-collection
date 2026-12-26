@@ -21,9 +21,20 @@
 // ```
 module Minilib.Collection.TreapMap;
 
-import Minilib.Common.Common;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
+import Minilib.Collection.Trait::{
+    Bound, KeyCompare, KeyLessThan, Map, SortedMapIF, Bound::unbound, 
+    KeyCompare::{above_lower_bound, below_upper_bound, compare, empty, Key}, 
+    Map::{erase, find, insert, set}
+};
+import Minilib.Common.Common::swap;
+import Minilib.Text.StringEx::Format::format;
+import Std::{
+    fix, loop, Array, Bool, I64, I8, Indexable, Iterator, LessThan, Option, Result, String, ToString, 
+    U64, Add::add, Array::{@size, fill, get_last, pop_back, push_back, sort_by, to_iter}, 
+    FromBytes::from_bytes, Functor::map, Indexable::{iact, iget, imod, iset}, Iterator::{fold, Item}, 
+    LoopState::{break, continue}, Option::{as_some, is_none, is_some, none, some}, 
+    Result::{as_ok, err, ok}, Tuple2::{@0, @1}, U64::{bit_xor, shift_left, shift_right}
+};
 
 // (used internally) The priority type.
 type Priority = U64;

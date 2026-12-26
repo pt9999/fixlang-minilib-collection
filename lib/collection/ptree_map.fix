@@ -25,9 +25,15 @@
 // ```
 module Minilib.Collection.PTreeMap;
 
-import Minilib.Collection.Internal.PatTree;
-import Minilib.Collection.Trait;
-import Minilib.Text.StringEx;
+import Minilib.Collection.Internal.PatTree::{PKey, PTree, PTree::empty};
+import Minilib.Collection.Trait::{
+    Map, SortedMapIF, 
+    Map::{@size, act, contains_key, erase, find, insert, is_empty, select_range, set, to_array, to_iter}
+};
+import Std::{
+    I16, I32, I64, I8, U16, U32, U64, U8, Functor::map, Iterator::map, ToI16::i16, ToI32::i32, 
+    ToI64::i64, ToI8::i8, ToU16::u16, ToU32::u32, ToU64::u64, ToU8::u8, U64::shift_left
+};
 
 // The trait of keys of a PTreeMap.
 trait k : PTreeMapKey {

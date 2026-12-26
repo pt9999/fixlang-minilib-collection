@@ -1,7 +1,12 @@
 // Array utility functions for testing.
 module Minilib.Testing.TestUtilArray;
 
-import Random;
+import Random::{generate_U64, init_by_seed, Random};
+import Std::{
+    fix, loop, undefined, Array, I64, ToString, Array::{@, @size, empty, push_back, set, to_iter}, 
+    Iterator::{reverse, to_array}, LoopState::{break, continue}, ToI64::i64, ToString::to_string, 
+    ToU64::u64
+};
 
 // copied from Minilib.Common.RandomEx in minilib-random
 //
