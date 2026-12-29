@@ -1,3 +1,7 @@
+## 0.12.0
+### Changed
+- fixproj.toml: Bumped `fix_version` to 1.7.2. Depends on minilib-common@0.17.0.
+
 ## 0.11.1
 ### Changed
 - Reorganized imports using `fix edit explicit-import`.
