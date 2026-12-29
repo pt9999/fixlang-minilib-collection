@@ -1,6 +1,6 @@
 # Minilib.Collection.PTreeMap
 
-Defined in minilib-collection@0.11.1
+Defined in minilib-collection@0.12.0
 
 `PTreeMap` is a map that manages keys in sorted order.
 
